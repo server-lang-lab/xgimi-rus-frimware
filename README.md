@@ -52,3 +52,13 @@ The .rar images are attached to the release
   (example: `H6_XM03P_MINI_V6.12.43_RU5.1_AOSP.rar` = H6, revision XM03P, firmware 6.12.43, Russian 5.1).
 
 The repository tree keeps only the docs and the key generator; the firmware images live in the release assets.
+
+## Verifying downloads
+
+Every image has an MD5 checksum in [MD5SUMS.txt](MD5SUMS.txt) (also attached to the release).
+Verify your download BEFORE flashing:
+
+- Windows: `certutil -hashfile "file.rar" MD5`
+- Linux: `md5sum file.rar`
+
+A corrupted download means a corrupted flash — and a corrupted flash means a dead projector.
