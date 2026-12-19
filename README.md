@@ -1,0 +1,43 @@
+# XGIMI Russian firmware (MINI)
+
+Russian firmware for XGIMI projectors (KIMEDIA "PIGCHIVALROUS" custom layer:
+Russian UI, Ru layer in Android/INUI). Flashed from a USB stick; each image is
+a single `XGIMI_PIGCHIVALROUS_<model>.bin` file inside a RAR.
+
+## Which projectors have Russian firmware
+
+| Model | Images / revisions | Version |
+|---|---|---|
+| **H3S** | NEW H3S_G0015_XM13D | MINI V6.12.43 v6.3 |
+| **H6** | H6 4K版 G0014_XM03D · H6 4K高亮定焦版 G0024_XM03P · H6 4K高亮定焦版 G0037_XM03P · H6 Pro 4K G0018_XM03E · H6 标准版 G0054_XM03P | MINI V6.12.43 v6.3 |
+| **M1** | M1_G0021_XM13F | MINI V6.12.43 v6.3 |
+| **MIRA** | 极米100时柔光艺术电视 MIRA_G0020_XM03F | MINI V6.12.43 v6.3 |
+| **RS10** | RS10_G0039_XM13M · RS10Pro_G0040_XM03M · RS10Ultra_G0031_XM03S · RS10UltraCE_G0038_XM13S · RS10UltraME_G0064_XM23S | MINI V6.12.28 v3.2 |
+
+**H6: always check which revision YOUR unit is — G0024 / G0037 / G0014 /
+G0018 / G0054 (and the XM-code: XM03P/XM03D/XM03E) — and take the H6 file
+built for exactly that one.**
+
+Original full firmware (FULLBIN) lives in `firmware/orig/<model>/<version>/`,
+Russian — in `firmware/ru/<model>/<version>/` (e.g. `firmware/ru/H6/6.3/`).
+Install order: original first, then the Russian one with the same revision
+code (XM03D/XM03P/XM03E/XM13D/XM13F/XM03F/XM13M/XM03M/XM03S/XM13S/XM23S).
+
+## Activation key generator
+
+On first boot the Russian firmware asks for an activation key (bound to the
+serial number). The serial is on the projector body / in `ro.boot.serialno` (ADB).
+
+`generator/xgimi-keygen.exe` — Windows GUI, no console window:
+paste the serial (Ctrl+V) → Generate → key. Batch mode: one serial per line
+in the input field, the result is a `serial<TAB>key` table. The Selftest button
+runs the built-in test vectors.
+
+The key generator was shared by the firmware developer.
+
+## Repository layout
+
+- `firmware/orig/<model>/<version>/*.rar` — original full firmware (FULLBIN);
+- `firmware/ru/<model>/<version>/*.rar` — Russian firmware (MINI);
+- `generator/xgimi-keygen.exe` — activation key generator (Windows GUI);
+- `INSTALL.md` — quick install guide.
