@@ -41,3 +41,14 @@ The key generator was shared by the firmware developer.
 - `firmware/ru/<model>/<version>/*.rar` — Russian firmware (MINI);
 - `generator/xgimi-keygen.exe` — activation key generator (Windows GUI);
 - `INSTALL.md` — quick install guide.
+
+## Downloading the firmware
+
+The .rar images are attached to the release
+[firmware-2026-12](https://github.com/server-lang-lab/xgimi-rus-frimware/releases/tag/firmware-2026-12).
+
+- Asset **name** = original file name; **label** = its path: `orig/<model>/<version>` or `ru/<model>/<version>`.
+- File names: `<model>_<revision>_MINI_V<fw>[_RU<n>][_AOSP].rar`
+  (example: `H6_XM03P_MINI_V6.12.43_RU5.1_AOSP.rar` = H6, revision XM03P, firmware 6.12.43, Russian 5.1).
+
+The repository tree keeps only the docs and the key generator; the firmware images live in the release assets.
