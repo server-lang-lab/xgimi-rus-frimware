@@ -65,7 +65,8 @@ The key generator was shared by the firmware developer.
 The .rar images are attached to the releases:
 
 - [firmware-2026-12](https://github.com/server-lang-lab/xgimi-rus-frimware/releases/tag/firmware-2026-12)
-  — original (FULLBIN) + Russian (MINI) firmware, V6.12.43 / RS10 V6.12.28;
+  — original (FULLBIN) + Russian (MINI) firmware: orig V6.12.43 + RU v6.3,
+  RS10 orig V6.12.28 + RU v3.2;
 - [firmware-2026-12.1](https://github.com/server-lang-lab/xgimi-rus-frimware/releases/tag/firmware-2026-12.1)
   — Russian firmware only (FULL), V6.12.54 / RS10 V6.13.15.
 
