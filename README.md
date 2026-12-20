@@ -18,10 +18,11 @@ a single `XGIMI_PIGCHIVALROUS_<model>.bin` file inside a RAR.
 G0018 / G0054 (and the XM-code: XM03P/XM03D/XM03E) — and take the H6 file
 built for exactly that one.**
 
-Original full firmware (FULLBIN) lives in `firmware/orig/<model>/<version>/`,
-Russian — in `firmware/ru/<model>/<version>/` (e.g. `firmware/ru/H6/6.3/`).
-Install order: original first, then the Russian one with the same revision
-code (XM03D/XM03P/XM03E/XM13D/XM13F/XM03F/XM13M/XM03M/XM03S/XM13S/XM23S).
+Original full firmware (FULLBIN) and the Russian firmware (MINI) are attached to
+the release: the asset label starts with `orig/` (original) or `ru/` (Russian)
+followed by the exact file name. Install order: original first, then the
+Russian one with the same revision code
+(XM03D/XM03P/XM03E/XM13D/XM13F/XM03F/XM13M/XM03M/XM03S/XM13S/XM23S).
 
 ## Activation key generator
 
@@ -37,17 +38,19 @@ The key generator was shared by the firmware developer.
 
 ## Repository layout
 
-- `firmware/orig/<model>/<version>/*.rar` — original full firmware (FULLBIN);
-- `firmware/ru/<model>/<version>/*.rar` — Russian firmware (MINI);
 - `generator/xgimi-keygen.exe` — activation key generator (Windows GUI);
-- `INSTALL.md` — quick install guide.
+- `MD5SUMS.txt` — MD5 checksums of every firmware image;
+- `INSTALL.md` — quick install guide;
+- Firmware images (`.rar`) are release assets, not files in the tree:
+  label `orig/<file name>` — original full firmware (FULLBIN),
+  label `ru/<file name>` — Russian firmware (MINI).
 
 ## Downloading the firmware
 
 The .rar images are attached to the release
 [firmware-2026-12](https://github.com/server-lang-lab/xgimi-rus-frimware/releases/tag/firmware-2026-12).
 
-- Asset **name** = original file name; **label** = its path: `orig/<model>/<version>` or `ru/<model>/<version>`.
+- Asset **name** and **label** = the original file name; the label is prefixed with `orig/` (original full firmware) or `ru/` (Russian firmware), e.g. `orig/H6 4K版_PG0014_XM03D_FULLBIN(V6.12.43_CN).rar`.
 - File names: `<model>_<revision>_MINI_V<fw>[_RU<n>][_AOSP].rar`
   (example: `H6_XM03P_MINI_V6.12.43_RU5.1_AOSP.rar` = H6, revision XM03P, firmware 6.12.43, Russian 5.1).
 
@@ -60,5 +63,10 @@ Verify your download BEFORE flashing:
 
 - Windows: `certutil -hashfile "file.rar" MD5`
 - Linux: `md5sum file.rar`
+
+The MD5 lines are written as `<md5>  orig/<file name>` or `<md5>  ru/<file name>`
+(matching the release asset labels). GitHub also shows a `sha256:` digest on
+each release asset — you can compare it with `certutil -hashfile "file.rar" SHA256`
+or `sha256sum file.rar` to confirm the download itself is intact.
 
 A corrupted download means a corrupted flash — and a corrupted flash means a dead projector.
