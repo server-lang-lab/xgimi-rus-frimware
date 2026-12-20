@@ -4,10 +4,14 @@
    `orig/<file name>` (FULLBIN) for your model, unpack the RAR and flash it
    (steps 3-5 below).
 2. **Then flash the matching Russian firmware** — the release asset labelled
-   `ru/<file name>` (MINI) — same revision code
+   `ru/<file name>` (MINI V6.12.43 / RS10 V6.12.28 v3.2, or FULL V6.12.54 /
+   RS10 V6.13.15 v3.6 from release `firmware-2026-12.1`) — same revision code
    (XM03D/XM03P/XM03E/XM13D/XM13F/XM03F/XM13M/XM03M/XM03S/XM13S/XM23S) as the
    original you just installed. For H6 check which revision YOUR unit is
    (G0024 / G0037 / G0014 / G0018 / G0054) and take the matching file.
+   **Note:** release `firmware-2026-12.1` contains Russian builds only — the
+   V6.12.54 / V6.13.15 originals are not included yet, so step 1 still uses
+   the V6.12.43 original from release `firmware-2026-12`.
 3. USB stick: >=4 GB, **FAT32**, the `.bin` image in the **ROOT** of the stick,
    file name **unchanged**. For a downgrade put an empty `factory.txt` in the
    root, otherwise the firmware is not seen.
