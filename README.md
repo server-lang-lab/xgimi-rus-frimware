@@ -33,8 +33,13 @@ G0018 / G0054 (and the XM-code: XM03P/XM03D/XM03E) — and take the H6 file
 built for exactly that one.**
 
 Original full firmware (FULLBIN) and the Russian firmware (MINI) are attached to
-the release: the asset label starts with `orig/` (original) or `ru/` (Russian)
-followed by the exact file name. Install order: original first, then the
+the release: the asset label is the firmware tree path
+`<model>/<version>/<orig|ru>/<file name>` — the version directory is the
+custom Russian build version (6.3, 6.4, 3.2, ...), and both the original
+(FULLBIN, CN build) and the Russian build of that version live under it,
+e.g. `H6/6.3/orig/...` and `H6/6.3/ru/...`. CN originals that have no
+Russian counterpart yet keep their CN version directory (e.g. `H3/1.9.50/orig`).
+Install order: original first, then the
 Russian one with the same revision code
 (XM03D/XM03P/XM03E/XM13D/XM13F/XM03F/XM13M/XM03M/XM03S/XM13S/XM23S).
 
@@ -53,12 +58,13 @@ The key generator was shared by the firmware developer.
 ## Repository layout
 
 - `generator/xgimi-keygen.exe` — activation key generator (Windows GUI);
-- `MD5SUMS.txt` — MD5 checksums of every firmware image (one file per release,
-  attached to the release as well);
+- `MD5SUMS.txt` — MD5 checksums of every firmware image, paths
+  `firmware/<model>/<version>/<orig|ru>/<file name>` (each release also
+  carries its own `MD5SUMS.txt` asset for its files);
 - `INSTALL.md` — quick install guide;
 - Firmware images (`.rar`) are release assets, not files in the tree:
-  label `orig/<file name>` — original full firmware (FULLBIN),
-  label `ru/<file name>` — Russian firmware (MINI).
+  label `<model>/<version>/orig/<file name>` — original full firmware (FULLBIN),
+  label `<model>/<version>/ru/<file name>` — Russian firmware (MINI).
 
 ## Downloading the firmware
 
@@ -70,7 +76,7 @@ The .rar images are attached to the releases:
 - [firmware-2026-12.1](https://github.com/server-lang-lab/xgimi-rus-frimware/releases/tag/firmware-2026-12.1)
   — Russian firmware only (FULL), V6.12.54 / RS10 V6.13.15.
 
-- Asset **name** and **label** = the original file name; the label is prefixed with `orig/` (original full firmware) or `ru/` (Russian firmware), e.g. `orig/H6 4K版_PG0014_XM03D_FULLBIN(V6.12.43_CN).rar`.
+- Asset **label** = `firmware` tree path `<model>/<version>/<orig|ru>/<file name>`, e.g. `H6/6.3/orig/H6 4K版_PG0014_XM03D_FULLBIN(V6.12.43_CN).rar`; the **name** is the original file name.
 - File names: `<model>_<revision>_MINI_V<fw>[_RU<n>][_AOSP].rar`
   (example: `H6_XM03P_MINI_V6.12.43_RU5.1_AOSP.rar` = H6, revision XM03P, firmware 6.12.43, Russian 5.1).
 
@@ -78,15 +84,15 @@ The repository tree keeps only the docs and the key generator; the firmware imag
 
 ## Verifying downloads
 
-Every image has an MD5 checksum in [MD5SUMS.txt](MD5SUMS.txt) — the repository
-file covers the `firmware-2026-12` release; the `firmware-2026-12.1` release
-carries its own `MD5SUMS.txt` asset (both are also attached to their releases).
+Every image has an MD5 checksum in [MD5SUMS.txt](MD5SUMS.txt) (whole set,
+paths `firmware/<model>/<version>/<orig|ru>/<file name>`); each release also
+carries its own `MD5SUMS.txt` asset limited to its files.
 Verify your download BEFORE flashing:
 
 - Windows: `certutil -hashfile "file.rar" MD5`
 - Linux: `md5sum file.rar`
 
-The MD5 lines are written as `<md5>  orig/<file name>` or `<md5>  ru/<file name>`
+The MD5 lines are written as `<md5>  firmware/<model>/<version>/<orig|ru>/<file name>`
 (matching the release asset labels). GitHub also shows a `sha256:` digest on
 each release asset — you can compare it with `certutil -hashfile "file.rar" SHA256`
 or `sha256sum file.rar` to confirm the download itself is intact.
